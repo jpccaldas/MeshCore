@@ -2,23 +2,17 @@ name: Custom Repeater Build
 
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'Versao do firmware'
-        required: true
-        default: 'v1.0.0-custom'
-        type: string
 
 jobs:
-  build_custom:
+  build:
     runs-on: ubuntu-latest
     continue-on-error: true
     strategy:
-      fail-fast: false
       matrix:
         target:
           - heltec_v4_repeater
           - Heltec_v3_repeater_bridge_espnow
+      fail-fast: false
 
     steps:
       - name: Clone Repo
@@ -29,7 +23,7 @@ jobs:
 
       - name: Build Firmware
         env:
-          FIRMWARE_VERSION: ${{ inputs.version }}
+          FIRMWARE_VERSION: " "
         run: /usr/bin/env bash build.sh build-firmware ${{ matrix.target }}
 
       - name: Upload Workflow Artifacts
