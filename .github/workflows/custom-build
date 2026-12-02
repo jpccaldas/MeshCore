@@ -1,0 +1,39 @@
+name: Custom Repeater Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versao do firmware'
+        required: true
+        default: 'v1.0.0-custom'
+        type: string
+
+jobs:
+  build_custom:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - heltec_v4_repeater
+          - Heltec_v3_repeater_bridge_espnow
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare environment
+        uses: ./.github/actions/setup-build-environment
+
+      - name: Compile target
+        env:
+          FIRMWARE_VERSION: ${{ inputs.version }}
+        run: bash build.sh build-firmware "${{ matrix.target }}"
+
+      - name: Save artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: out
