@@ -21,19 +21,19 @@ jobs:
           - Heltec_v3_repeater_bridge_espnow
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Clone Repo
+        uses: actions/checkout@v6
 
-      - name: Prepare environment
+      - name: Setup Build Environment
         uses: ./.github/actions/setup-build-environment
 
-      - name: Compile target
+      - name: Build Firmware
         env:
           FIRMWARE_VERSION: ${{ inputs.version }}
-        run: bash build.sh build-firmware "${{ matrix.target }}"
+        run: /usr/bin/env bash build.sh build-firmware ${{ matrix.target }}
 
-      - name: Save artifacts
-        uses: actions/upload-artifact@v4
+      - name: Upload Workflow Artifacts
+        uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.target }}
+          name: "${{ matrix.target }}"
           path: out
