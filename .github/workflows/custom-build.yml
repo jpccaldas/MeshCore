@@ -23,7 +23,7 @@ jobs:
 
       - name: Build Firmware
         env:
-          FIRMWARE_VERSION: " "
+          FIRMWARE_VERSION: dev
         run: /usr/bin/env bash build.sh build-firmware ${{ matrix.target }}
 
       - name: Upload Workflow Artifacts
