@@ -12,6 +12,7 @@ jobs:
         target:
           - heltec_v4_repeater
           - Heltec_v3_repeater_bridge_espnow
+          - Heltec_t114_without_display_repeater
       fail-fast: false
 
     steps:
